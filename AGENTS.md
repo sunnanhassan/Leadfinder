@@ -1,6 +1,6 @@
 # LeadFinder: Workspace Directives & Engineering Standards
 
-Working name: LeadFinder (final name pending, see `src/lib/brand.ts`). A paid SaaS for local business leads: niche + city in, enriched businesses out (website, emails, socials, website score, owner name when found, likely phone type). Built with **Astro 5 (SSR + islands)**, **Supabase (Postgres + Auth + RLS)**, **Tailwind CSS v4** and **Cloudflare Workers, Queues and R2**.
+Working name: LeadFinder (final name pending, see `src/lib/brand.ts`). A paid SaaS for local business leads: niche + city in, enriched businesses out (website, emails, socials, website score, owner name when found, likely phone type). Built with **Astro 7 (SSR + islands)**, **Supabase (Postgres + Auth + RLS)**, **Tailwind CSS v4** and **Cloudflare Workers, Queues and R2**.
 
 All agents working in this project MUST follow these rules in every turn. Detailed rules live in `.kiro/steering/*.md`.
 

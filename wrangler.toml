@@ -1,0 +1,13 @@
+name = "leadfinder"
+compatibility_flags = ["nodejs_compat", "expose_global_message_channel"]
+compatibility_date = "2025-06-01"
+main = "@astrojs/cloudflare/entrypoints/server"
+
+[vars]
+PUBLIC_SITE_URL = "http://localhost:4321"
+
+# Privileged secrets MUST NEVER be committed here. Set them as Worker secrets:
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put DATAFORSEO_PASSWORD
+#   npx wrangler secret put CREEM_API_KEY
+#   npx wrangler secret put CREEM_WEBHOOK_SECRET

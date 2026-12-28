@@ -1,0 +1,32 @@
+---
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+const links = [
+  { label: 'Dashboard', href: '/dashboard' },
+  { label: 'Search', href: '/search' },
+  { label: 'Campaigns', href: '/campaigns' },
+  { label: 'Lead lists', href: '/lists' },
+  { label: 'Settings', href: '/settings' },
+  { label: 'Plans', href: '/plans' },
+  { label: 'Docs', href: '/docs' },
+];
+---
+
+<nav
+  class="flex gap-1 overflow-x-auto border-b border-(--lf-hairline) px-2 py-2 md:hidden"
+  aria-label="Primary mobile"
+>
+  {
+    links.map((link) => (
+      <a
+        href={link.href}
+        class="nav-link shrink-0"
+        aria-current={currentPath === link.href ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
+    ))
+  }
+</nav>

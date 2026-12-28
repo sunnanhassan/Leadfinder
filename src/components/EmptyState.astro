@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  hint: string;
+}
+const { title, hint } = Astro.props;
+---
+
+<div class="card bg-grid flex flex-col items-center gap-2 px-6 py-16 text-center" data-testid="empty-state">
+  <p class="font-display text-lg font-semibold">{title}</p>
+  <p class="max-w-md text-sm text-muted">{hint}</p>
+</div>

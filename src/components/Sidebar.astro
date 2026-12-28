@@ -1,0 +1,81 @@
+---
+import { BRAND } from '../lib/brand';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+
+const icons: Record<string, string> = {
+  dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
+  campaigns: 'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z',
+  lists: 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
+  settings: 'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6',
+  plans: 'M2 5h20v14H2z M2 10h20',
+  docs: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z',
+};
+
+const groups = [
+  {
+    label: 'Workspace',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', href: '/dashboard' },
+      { key: 'search', label: 'Search', href: '/search' },
+      { key: 'campaigns', label: 'Campaigns', href: '/campaigns' },
+      { key: 'lists', label: 'Lead lists', href: '/lists' },
+    ],
+  },
+  {
+    label: 'Account',
+    items: [
+      { key: 'settings', label: 'Settings', href: '/settings' },
+      { key: 'plans', label: 'Plans', href: '/plans' },
+      { key: 'docs', label: 'Docs', href: '/docs' },
+    ],
+  },
+];
+
+const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<aside
+  class="hidden w-60 shrink-0 flex-col gap-6 border-r border-(--lf-hairline) bg-canvas px-3 py-4 md:flex"
+  aria-label="Primary"
+>
+  <a href="/dashboard" class="px-3 font-display text-lg font-semibold tracking-tight" data-testid="brand">
+    {BRAND.name}
+  </a>
+  <nav class="flex flex-col gap-6">
+    {
+      groups.map((group) => (
+        <div class="flex flex-col gap-1">
+          <p class="label-xs px-3 pb-1 text-muted">{group.label}</p>
+          {group.items.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link"
+              data-testid={`nav-${item.key}`}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={icons[item.key]} />
+              </svg>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </nav>
+</aside>

@@ -1,0 +1,254 @@
+@import '@fontsource-variable/red-hat-display';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/instrument-serif';
+@import '@fontsource/ibm-plex-mono';
+@import 'tailwindcss';
+
+/* Design tokens: see .kiro/steering/design-language.md. Dark is the default theme. */
+:root {
+  color-scheme: dark;
+  --lf-canvas: #111110;
+  --lf-surface: #101010;
+  --lf-raised: #232323;
+  --lf-text: #ffffff;
+  --lf-muted: #acacab;
+  --lf-border: #2e2e2d;
+  --lf-hairline: rgba(255, 255, 255, 0.08);
+  --lf-border-strong: rgba(255, 255, 255, 0.15);
+  --lf-primary: #ffffff;
+  --lf-on-primary: #111110;
+  --lf-filled: #151514;
+  --lf-row-hover: #1a1a19;
+  --lf-accent: #e08b2e;
+  --lf-focus: #ffffff;
+  --lf-placeholder: rgba(255, 255, 255, 0.45);
+  --lf-primary-shadow:
+    rgba(255, 255, 255, 0.8) 0 1px 0 0 inset, rgba(0, 0, 0, 0.13) 0 -1px 0 0 inset,
+    rgba(255, 255, 255, 0.08) 0 1px 0 0;
+  --lf-grid-line: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --lf-canvas: #fbfbfb;
+  --lf-surface: #f1f1f1;
+  --lf-raised: #e9e9e9;
+  --lf-text: #1d1d1d;
+  --lf-muted: #707070;
+  --lf-border: #d8d8d8;
+  --lf-hairline: rgba(0, 0, 0, 0.08);
+  --lf-border-strong: rgba(0, 0, 0, 0.15);
+  --lf-primary: #707070;
+  --lf-on-primary: #ffffff;
+  --lf-filled: #f1f1f1;
+  --lf-row-hover: #f1f1f1;
+  --lf-focus: #8f8f8f;
+  --lf-placeholder: rgba(0, 0, 0, 0.45);
+  --lf-primary-shadow: none;
+  --lf-grid-line: rgba(0, 0, 0, 0.04);
+}
+
+@theme inline {
+  --color-canvas: var(--lf-canvas);
+  --color-surface: var(--lf-surface);
+  --color-raised: var(--lf-raised);
+  --color-ink: var(--lf-text);
+  --color-muted: var(--lf-muted);
+  --color-line: var(--lf-border);
+  --color-accent: var(--lf-accent);
+  --font-display: 'Red Hat Display Variable', 'Red Hat Display', sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius-xs: 4px;
+  --container-page: 1152px;
+}
+
+@layer base {
+  html {
+    background: var(--lf-canvas);
+    color: var(--lf-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  body {
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  h1 {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 56px;
+      letter-spacing: -0.025em;
+    }
+  }
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 76px;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--lf-focus);
+    outline-offset: 2px;
+  }
+  ::placeholder {
+    color: var(--lf-placeholder);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 12px 28px 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 4px;
+    background: var(--lf-primary);
+    color: var(--lf-on-primary);
+    box-shadow: var(--lf-primary-shadow);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.43;
+    cursor: pointer;
+  }
+  .btn-primary.is-sm {
+    height: 40px;
+    padding: 0 16px;
+    border-width: 0;
+    box-shadow: none;
+  }
+  .btn-filled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--lf-border-strong);
+    border-radius: 9999px;
+    background: var(--lf-filled);
+    color: var(--lf-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.43;
+    cursor: pointer;
+  }
+  .btn-filled.is-lg {
+    height: 48px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .btn-primary:hover,
+  .btn-filled:hover {
+    opacity: 0.9;
+  }
+  .btn-primary:disabled,
+  .btn-filled:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--lf-hairline);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--lf-text);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--lf-row-hover);
+  }
+  .card {
+    border: 1px solid var(--lf-hairline);
+    border-radius: 4px;
+    background: var(--lf-surface);
+    padding: 20px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid var(--lf-accent);
+    border-radius: 9999px;
+    color: var(--lf-accent);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.95px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .input {
+    width: 100%;
+    min-height: 40px;
+    padding: 12px 16px;
+    border: 1px solid var(--lf-hairline);
+    border-radius: 0;
+    background: var(--lf-canvas);
+    color: var(--lf-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .table-row {
+    border-bottom: 1px solid var(--lf-hairline);
+  }
+  .table-row:hover {
+    background: var(--lf-row-hover);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--lf-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lf-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .label-xs {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.95px;
+    text-transform: uppercase;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 4px;
+    color: var(--lf-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-link:hover {
+    background: var(--lf-row-hover);
+    color: var(--lf-text);
+  }
+  .nav-link[aria-current='page'] {
+    background: var(--lf-raised);
+    color: var(--lf-text);
+  }
+}

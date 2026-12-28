@@ -3,7 +3,7 @@ inclusion: always
 ---
 # Tech stack
 
-- **Framework:** Astro 5, `output: 'server'`, Cloudflare adapter. Zero-JS `.astro` by default; React islands (`.tsx`) only for real interactivity.
+- **Framework:** Astro 7, `output: 'server'`, Cloudflare adapter. Zero-JS `.astro` by default; React islands (`.tsx`) only for real interactivity.
 - **Styling:** Tailwind CSS v4, CSS-first (`@import "tailwindcss";` and `@theme` in `src/styles/global.css`). No `tailwind.config.js`.
 - **Data:** Supabase (Postgres, Auth, RLS) through `@supabase/ssr`. Migrations in `supabase/migrations`, rollbacks in `supabase/rollbacks`.
 - **Runtime:** Cloudflare Workers, Queues (search and enrich jobs), R2 (CSV exports, 7-day expiry).

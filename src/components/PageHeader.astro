@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+---
+
+<div class="mb-8 flex flex-col gap-2">
+  <h1
+    class="font-display text-3xl font-semibold tracking-tight md:text-4xl"
+    style="font-size: clamp(28px, 4vw, 40px); line-height: 1.1;"
+    data-testid="page-title"
+  >
+    {title}
+  </h1>
+  {description && <p class="text-muted">{description}</p>}
+</div>
