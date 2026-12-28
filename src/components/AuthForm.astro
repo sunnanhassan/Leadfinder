@@ -1,0 +1,67 @@
+---
+import { AUTH_MESSAGES, isAuthMessageCode } from '../lib/auth/schemas';
+import { safeNextPath } from '../lib/auth/redirect';
+
+interface Props {
+  mode: 'sign-in' | 'sign-up';
+}
+const { mode } = Astro.props;
+const isSignIn = mode === 'sign-in';
+
+const errorParam = Astro.url.searchParams.get('error');
+const noticeParam = Astro.url.searchParams.get('notice');
+const error = isAuthMessageCode(errorParam) ? AUTH_MESSAGES[errorParam] : null;
+const notice = isAuthMessageCode(noticeParam) ? AUTH_MESSAGES[noticeParam] : null;
+const next = safeNextPath(Astro.url.searchParams.get('next'));
+const nextQuery = next === '/dashboard' ? '' : `?next=${encodeURIComponent(next)}`;
+---
+
+<div class="card flex flex-col gap-5">
+  <h1 class="text-2xl" style="font-size: 24px; letter-spacing: -0.02em;" data-testid="auth-title">
+    {isSignIn ? 'Sign in' : 'Create your account'}
+  </h1>
+
+  {error && <p class="border border-(--lf-accent) p-3 text-sm" role="alert" data-testid="auth-error">{error}</p>}
+  {notice && <p class="border border-(--lf-hairline) p-3 text-sm" role="status" data-testid="auth-notice">{notice}</p>}
+
+  <form method="post" action="/api/auth/google" class="flex">
+    <input type="hidden" name="next" value={next} />
+    <button type="submit" class="btn-filled is-lg w-full" data-testid="google-button">Continue with Google</button>
+  </form>
+
+  <p class="label-xs text-center text-muted">or</p>
+
+  <form method="post" action={isSignIn ? '/api/auth/sign-in' : '/api/auth/sign-up'} class="flex flex-col gap-4">
+    <input type="hidden" name="next" value={next} />
+    <label class="flex flex-col gap-1 text-sm">
+      Email
+      <input class="input" type="email" name="email" autocomplete="email" required maxlength="254" data-testid="email" />
+    </label>
+    <label class="flex flex-col gap-1 text-sm">
+      Password
+      <input
+        class="input"
+        type="password"
+        name="password"
+        autocomplete={isSignIn ? 'current-password' : 'new-password'}
+        required
+        minlength="8"
+        maxlength="72"
+        data-testid="password"
+      />
+    </label>
+    <button type="submit" class="btn-primary w-full" data-testid="submit">
+      {isSignIn ? 'Sign in' : 'Create account'}
+    </button>
+  </form>
+
+  <p class="text-center text-sm text-muted">
+    {
+      isSignIn ? (
+        <>No account? <a class="underline" href={`/signup${nextQuery}`}>Create one</a></>
+      ) : (
+        <>Have an account? <a class="underline" href={`/login${nextQuery}`}>Sign in</a></>
+      )
+    }
+  </p>
+</div>

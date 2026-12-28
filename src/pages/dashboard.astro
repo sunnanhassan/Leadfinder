@@ -2,9 +2,20 @@
 import AppLayout from '../layouts/AppLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import EmptyState from '../components/EmptyState.astro';
+import { getCreditBalance } from '../lib/credits/balance';
+
+const supabase = Astro.locals.supabase;
+const balance = supabase ? await getCreditBalance(supabase) : 0;
 ---
 
 <AppLayout title="Dashboard">
   <PageHeader title="Dashboard" description="Your leads, searches and campaigns at a glance." />
+  <div class="mb-6 grid gap-4 md:grid-cols-3">
+    <div class="card">
+      <p class="label-xs text-muted">Leads remaining</p>
+      <p class="font-display text-4xl font-semibold" data-testid="leads-remaining">{balance}</p>
+      <p class="mt-1 text-sm text-muted">Free plan credits expire 28 days after signup.</p>
+    </div>
+  </div>
   <EmptyState title="Nothing here yet" hint="Run your first search to see leads, usage and recent activity." />
 </AppLayout>

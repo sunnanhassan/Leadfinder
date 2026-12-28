@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { signUp } from './helpers';
 
 test('theme toggle switches to light and persists after reload', async ({ page }) => {
-  await page.goto('/dashboard');
+  await signUp(page);
   const toggle = page.getByTestId('theme-toggle');
   await expect(toggle).toHaveAttribute('data-hydrated', 'true');
   await toggle.click();

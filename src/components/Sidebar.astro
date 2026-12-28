@@ -3,8 +3,9 @@ import { BRAND } from '../lib/brand';
 
 interface Props {
   currentPath: string;
+  email?: string | null;
 }
-const { currentPath } = Astro.props;
+const { currentPath, email = null } = Astro.props;
 
 const icons: Record<string, string> = {
   dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z',
@@ -78,4 +79,14 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
       ))
     }
   </nav>
+  {
+    email && (
+      <div class="mt-auto flex flex-col gap-2 border-t border-(--lf-hairline) px-3 pt-4">
+        <p class="truncate text-xs text-muted" data-testid="user-email" title={email}>{email}</p>
+        <form method="post" action="/api/auth/sign-out">
+          <button type="submit" class="btn-filled w-full" data-testid="sign-out">Sign out</button>
+        </form>
+      </div>
+    )
+  }
 </aside>

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { signUp } from './helpers';
 
 const routes = [
   ['/dashboard', 'Dashboard'],
@@ -9,6 +10,10 @@ const routes = [
   ['/plans', 'Plans'],
   ['/docs', 'Docs'],
 ] as const;
+
+test.beforeEach(async ({ page }) => {
+  await signUp(page);
+});
 
 test('home redirects to the dashboard', async ({ page }) => {
   await page.goto('/');
