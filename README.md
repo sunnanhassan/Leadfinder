@@ -30,7 +30,7 @@ Tests:
 npm test                   # unit tests
 npm run test:db-local      # RLS and ledger tests, local database only (guarded)
 npm run test:e2e           # Playwright (needs the local stack and .env.local)
-npm run test:live          # one real DataForSEO call (spends cents; skips without credentials)
+npm run test:live          # one real DataForSEO call (spends cents; skips without credentials; reads DATAFORSEO_LOGIN/PASSWORD from the shell or .env)
 npm run lint && npm run typecheck && npm run build && npm run check:bundle
 ```
 
