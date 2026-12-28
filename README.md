@@ -10,7 +10,8 @@ Paid SaaS for local business leads. Enter a niche and a city, get businesses wit
 - Task 4: credit reserve, settle and expiry functions with tests. Done.
 - Task 5: US and Canada locations, category list, lookup APIs and the search pickers. Done.
 - Task 6 (part 1): provider interface, fake provider, DataForSEO adapter (not yet verified on a live account), daily spend cap. Done.
-- Next: Task 7 (search job pipeline). Still open from Task 6: run `npm run test:live` once with real DataForSEO credentials, and get the provider's resale terms in writing.
+- Task 7: search jobs: start, queue, provider, store, charge and refund, status API. Done (runs inline until a real Cloudflare Queue is bound).
+- Next: Task 8 (safe crawler). Still open from Task 6: run `npm run test:live` once with real DataForSEO credentials, and get the provider's resale terms in writing.
 
 ## Run it locally
 
@@ -20,7 +21,7 @@ Requires Node 24 and Docker.
 npm install
 npm run db:start           # local Supabase (API 54421, DB 54422, Studio 54423)
 npm run db:reset           # first time: applies migrations and seeds locations
-npm run db:env -- --write  # writes .env.local with the local URL and anon key (gitignored)
+npm run db:env -- --write  # writes .env.local (URL, anon key) and .dev.vars (service key for the dev server), both gitignored
 npm run dev                # http://localhost:4321
 ```
 

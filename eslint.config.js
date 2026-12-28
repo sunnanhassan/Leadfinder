@@ -75,7 +75,7 @@ export default defineConfig([
   },
   {
     // The only modules allowed to use the service-role client.
-    files: ['src/lib/providers/budget-port.ts'],
+    files: ['src/lib/providers/budget-port.ts', 'src/lib/jobs/runtime.ts'],
     rules: { 'no-restricted-imports': 'off' },
   },
   {
