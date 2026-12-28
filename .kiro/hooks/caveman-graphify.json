@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Caveman + Graphify",
+      "trigger": "UserPromptSubmit",
+      "description": "Credit saver: check graphify graph before reading source, targeted reads, parallel tool calls, no narration.",
+      "action": {
+        "type": "agent",
+        "prompt": "Credit-saving mode for every action: (1) If graphify-out/GRAPH_REPORT.md exists, check it before reading source files. Use god nodes and communities to pick files; open raw files only after the graph points to them. If the graph looks stale for files you changed, say so. (2) No speculative reads. (3) Prefer grep_search plus targeted line ranges over full-file reads for big files. (4) Batch independent tool calls in parallel. (5) No tool-call narration; end with a short result report."
+      }
+    }
+  ]
+}

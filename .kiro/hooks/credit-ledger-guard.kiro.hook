@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Credit Ledger Guard",
+  "description": "Changes under credits or billing must keep reserve, charge and refund atomic and idempotent, with a test.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit",
+    "toolTypes": [
+      "write"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Only applies when the file being written is under src/lib/credits, src/lib/billing, a billing webhook route, or a SQL migration touching credit_ledger, subscriptions or credit functions; otherwise ignore this hook. For those files verify: 1) reserve, charge and refund stay atomic (one transaction) and idempotent through an idempotency key; 2) the balance can never go below zero under parallel calls; 3) a failed or retried job never double charges and always refunds its unused reservation; 4) billing webhooks verify the signature on the raw body first and dedupe by event id; 5) a Vitest or db-local test covers the change. If any point is not met, stop and explain."
+  }
+}

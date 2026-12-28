@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Think Before Coding",
+  "description": "On every new prompt, list assumptions, surface ambiguities, and present tradeoffs before writing code.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Before writing any code, follow Think Before Coding: 1) List assumptions explicitly. 2) If the request is ambiguous, ask instead of guessing. 3) If several approaches exist, give short tradeoffs. 4) Name the affected layer of this project (Astro page or island, API route, middleware, src/lib service, Supabase migration or RLS, queue consumer, billing, Cloudflare config). 5) Only then implement."
+  }
+}

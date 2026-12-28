@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Crawler Safety Guard",
+      "trigger": "PreToolUse",
+      "description": "Changes under crawler or public-fetch must keep the SSRF guard, robots.txt, size and time caps, and rate limits.",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "agent",
+        "prompt": "Only applies when the file being written is under src/lib/crawler, src/lib/security (especially public-fetch), or src/lib/extractors; otherwise ignore this hook. Verify: 1) every outbound request goes through the guarded fetch; 2) private, loopback, link-local and metadata addresses are blocked, and the IP is re-checked after every redirect; 3) robots.txt is honoured; 4) max 5 pages per site, response size cap, per-request timeout and per-host rate limit remain; 5) a clear User-Agent with a contact URL is sent; 6) no Google Maps or Google Search scraping, no cookie replay, no CAPTCHA bypass is introduced; 7) fixtures-based tests cover the change. If any point is not met, stop and explain."
+      }
+    }
+  ]
+}

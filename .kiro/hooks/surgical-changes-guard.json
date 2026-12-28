@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Surgical Changes Guard",
+      "trigger": "PreToolUse",
+      "description": "Before any file write, touch only what is needed and protect generated and danger-zone files.",
+      "matcher": "fs_write|str_replace|fs_append|delete_file",
+      "action": {
+        "type": "agent",
+        "prompt": "Before writing files, verify Surgical Changes: 0) Files inside .kiro/ (steering, hooks, specs) are exempt. 1) Never edit generated output: dist/, .astro/, .wrangler/, node_modules/, graphify-out/ (regenerate instead), or package-lock.json by hand. 2) Never edit an applied migration in supabase/migrations/; add a new timestamped migration plus a rollback in supabase/rollbacks/. 3) Never touch .env or .env.local or secrets. 4) Every changed line must trace to the user's request: no drive-by refactors, renames or reformatting. Match existing style. Keep existing data-testid attributes. 5) Extra care for danger zones (see danger-zones steering): src/middleware.ts, src/lib/supabase/*, src/lib/security/*, src/lib/credits/*, src/lib/billing/*, src/lib/crawler/*, src/lib/providers/*, the billing webhook route, astro.config.mjs, wrangler.toml, .github/workflows/*, tests/setup/production-db-guard.ts. If a write breaks these rules, STOP and explain."
+      }
+    }
+  ]
+}
