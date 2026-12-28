@@ -9,7 +9,8 @@ Paid SaaS for local business leads. Enter a niche and a city, get businesses wit
 - Task 3: Supabase schema + RLS, email and Google sign-in, protected routes. Done (Google needs OAuth credentials, see below).
 - Task 4: credit reserve, settle and expiry functions with tests. Done.
 - Task 5: US and Canada locations, category list, lookup APIs and the search pickers. Done.
-- Next: Task 6 (provider interface and DataForSEO adapter).
+- Task 6 (part 1): provider interface, fake provider, DataForSEO adapter (not yet verified on a live account), daily spend cap. Done.
+- Next: Task 7 (search job pipeline). Still open from Task 6: run `npm run test:live` once with real DataForSEO credentials, and get the provider's resale terms in writing.
 
 ## Run it locally
 
@@ -29,6 +30,7 @@ Tests:
 npm test                   # unit tests
 npm run test:db-local      # RLS and ledger tests, local database only (guarded)
 npm run test:e2e           # Playwright (needs the local stack and .env.local)
+npm run test:live          # one real DataForSEO call (spends cents; skips without credentials)
 npm run lint && npm run typecheck && npm run build && npm run check:bundle
 ```
 

@@ -24,7 +24,8 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:env": "node scripts/local-env.mjs"
+    "db:env": "node scripts/local-env.mjs",
+    "test:live": "vitest run --config vitest.live.config.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",

@@ -60,7 +60,23 @@ export default defineConfig([
       'no-implied-eval': 'error',
       'no-new-func': 'error',
       'no-script-url': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(^|/)supabase/service-client(\\.[cm]?[jt]s)?$',
+              message: 'The service-role client bypasses RLS and is server-only. Import it only from the modules allowlisted in eslint.config.js.',
+            },
+          ],
+        },
+      ],
     },
+  },
+  {
+    // The only modules allowed to use the service-role client.
+    files: ['src/lib/providers/budget-port.ts'],
+    rules: { 'no-restricted-imports': 'off' },
   },
   {
     files: ['**/*.{jsx,tsx}'],

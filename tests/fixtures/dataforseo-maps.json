@@ -1,0 +1,139 @@
+{
+  "version": "0.1.20230825",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "4.1 sec.",
+  "cost": 0.0006,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "08021255-1535-0258-0000-0a1b2c3d4e5f",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "cost": 0.0006,
+      "result_count": 1,
+      "path": ["v3", "serp", "google", "maps", "live", "advanced"],
+      "data": { "api": "serp", "function": "live", "se": "google", "se_type": "maps", "keyword": "plumber", "location_name": "Fredericksburg,Texas,United States", "language_code": "en", "depth": 100 },
+      "result": [
+        {
+          "keyword": "plumber",
+          "type": "maps",
+          "se_domain": "google.com",
+          "location_code": 1026403,
+          "language_code": "en",
+          "item_types": ["maps_search"],
+          "items_count": 7,
+          "items": [
+            {
+              "type": "maps_search",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "domain": "www.hillcountryplumbing.example",
+              "title": "Hill Country Plumbing",
+              "url": "https://www.hillcountryplumbing.example/",
+              "contact_url": null,
+              "book_online_url": null,
+              "rating": { "rating_type": "Max5", "value": 4.8, "votes_count": 190, "rating_max": null },
+              "rating_distribution": { "1": 3, "2": 1, "3": 4, "4": 12, "5": 170 },
+              "snippet": "214 W Main St, Fredericksburg, TX 78624",
+              "address": "214 W Main St, Fredericksburg, TX 78624",
+              "address_info": { "borough": null, "address": "214 W Main St", "city": "Fredericksburg", "zip": "78624", "region": "Texas", "country_code": "US" },
+              "place_id": "ChIJfixture_hill_country",
+              "phone": "+1830-555-0101",
+              "main_image": "https://lh5.googleusercontent.com/p/fixture-1",
+              "total_photos": 41,
+              "category": "Plumber",
+              "additional_categories": ["Water heater installation service"],
+              "category_ids": ["plumber", "water_heater_installation_service"],
+              "work_hours": { "timetable": { "monday": [{ "open": { "hour": 8, "minute": 0 }, "close": { "hour": 17, "minute": 0 } }], "sunday": null }, "current_status": "open" },
+              "feature_id": "0x865a:0x1111",
+              "cid": "1111111111111111111",
+              "latitude": 30.2752,
+              "longitude": -98.8720,
+              "is_claimed": true,
+              "is_directory_item": false,
+              "price_level": null
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 2,
+              "rank_absolute": 2,
+              "domain": null,
+              "title": "  JayBird Plumbing  ",
+              "url": null,
+              "rating": { "rating_type": "Max5", "value": 2, "votes_count": 4, "rating_max": null },
+              "rating_distribution": { "1": 2, "2": 0, "3": 0, "4": 0, "5": 2 },
+              "address": "88 Ranch Rd, Fredericksburg, TX 78624",
+              "address_info": { "city": "Fredericksburg", "zip": "78624", "region": "Texas", "country_code": "US" },
+              "place_id": "ChIJfixture_jaybird",
+              "phone": null,
+              "category": "Plumber",
+              "additional_categories": null,
+              "work_hours": null,
+              "cid": "2222222222222222222",
+              "latitude": 30.2601,
+              "longitude": -98.8803,
+              "is_claimed": false
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 3,
+              "rank_absolute": 3,
+              "domain": "facebook.com",
+              "title": "Gillis Plumbing Solutions",
+              "url": "javascript:alert(1)",
+              "rating": null,
+              "rating_distribution": null,
+              "address": null,
+              "address_info": null,
+              "place_id": null,
+              "phone": "(830) 555-0144",
+              "category": "Plumber",
+              "cid": 3333333333333333333,
+              "is_claimed": null
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 4,
+              "rank_absolute": 4,
+              "title": "Hill Country Plumbing (duplicate listing)",
+              "url": "https://www.hillcountryplumbing.example/",
+              "place_id": "ChIJfixture_hill_country",
+              "cid": "1111111111111111111",
+              "category": "Plumber"
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 5,
+              "rank_absolute": 5,
+              "title": "Hill Country AC, Heating, Plumbing",
+              "url": "https://www.hillcountryac.example/",
+              "place_id": "ChIJfixture_ac",
+              "cid": "5555555555555555555",
+              "category": "Air conditioning contractor",
+              "additional_categories": ["Plumber", "Heating contractor"],
+              "rating": { "value": 4.9, "votes_count": 1351 }
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 6,
+              "rank_absolute": 6,
+              "title": "No identity listing",
+              "url": "https://noidentity.example/",
+              "category": "Plumber"
+            },
+            {
+              "type": "maps_search",
+              "rank_group": 7,
+              "rank_absolute": 7,
+              "title": "",
+              "place_id": "ChIJfixture_blank_title",
+              "cid": "7777777777777777777"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
