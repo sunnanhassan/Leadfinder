@@ -45,6 +45,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (!context.locals.user && !isPublicPath(pathname)) {
+    if (pathname.startsWith('/api/')) {
+      return applySecurityHeaders(
+        new Response(JSON.stringify({ error: 'unauthorized' }), {
+          status: 401,
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+        })
+      );
+    }
     const next = encodeURIComponent(`${pathname}${search}`);
     return applySecurityHeaders(context.redirect(`/login?next=${next}`, 302));
   }

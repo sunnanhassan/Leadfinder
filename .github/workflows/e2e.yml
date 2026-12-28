@@ -21,6 +21,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Start local Supabase
         run: npx supabase start
+      - name: Apply migrations and seed locations
+        run: npx supabase db reset
       - name: Export local Supabase settings
         run: node scripts/local-env.mjs >> "$GITHUB_ENV"
       - run: npm run test:db-local
