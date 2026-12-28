@@ -1,13 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
- * Spendable credits for the signed-in user: the sum of non-expired ledger entries, computed by
- * `public.credit_balance()` (SECURITY INVOKER, so RLS limits it to the caller's rows).
- * Read-only. Reserve, charge and refund arrive in Task 4.
+ * Spendable credits for the signed-in user. `public.credit_balance_fresh()` first forfeits any
+ * expired, unspent free credits, then returns the ledger sum. Read-only from the caller's view.
  */
 export async function getCreditBalance(supabase: SupabaseClient): Promise<number> {
-  const { data, error } = await supabase.rpc('credit_balance');
-  if (error) throw new Error(`credit_balance failed: ${error.message}`);
-  if (typeof data !== 'number') throw new Error('credit_balance returned an unexpected value');
+  const { data, error } = await supabase.rpc('credit_balance_fresh');
+  if (error) throw new Error(`credit_balance_fresh failed: ${error.message}`);
+  if (typeof data !== 'number') throw new Error('credit_balance_fresh returned an unexpected value');
   return data;
 }

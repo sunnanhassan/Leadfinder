@@ -1,41 +1,7 @@
-import { randomUUID } from 'node:crypto';
-import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
-import { localDatabaseUrl } from '../setup/production-db-guard';
+import { asRole, cleanup, createUser, sql } from './helpers';
 
-const sql = postgres(localDatabaseUrl(), { max: 4, onnotice: () => {} });
-
-class Rollback extends Error {}
-
-/** Runs fn inside a transaction as a given role, then rolls everything back. */
-async function asRole<T>(role: 'anon' | 'authenticated', uid: string | null, fn: (tx: postgres.TransactionSql) => Promise<T>): Promise<T> {
-  let result!: T;
-  try {
-    await sql.begin(async (tx) => {
-      const claims = JSON.stringify(uid ? { sub: uid, role } : { role });
-      await tx`select set_config('request.jwt.claims', ${claims}, true)`;
-      await tx.unsafe(`set local role ${role}`);
-      result = await fn(tx);
-      throw new Rollback();
-    });
-  } catch (err) {
-    if (!(err instanceof Rollback)) throw err;
-  }
-  return result;
-}
-
-const created: string[] = [];
-async function createUser(): Promise<string> {
-  const id = randomUUID();
-  await sql`insert into auth.users (id, email, raw_user_meta_data) values (${id}, ${`dbtest-${id}@example.com`}, '{}'::jsonb)`;
-  created.push(id);
-  return id;
-}
-
-afterAll(async () => {
-  if (created.length) await sql`delete from auth.users where id in ${sql(created)}`;
-  await sql.end();
-});
+afterAll(cleanup);
 
 describe('row level security', () => {
   it('is enabled on every public table', async () => {
@@ -68,7 +34,7 @@ describe('row level security', () => {
   });
 });
 
-describe('credit ledger', () => {
+describe('credit ledger table', () => {
   it('grants 100 credits that expire in 28 days when a user signs up', async () => {
     const a = await createUser();
     const rows = await sql`select entry_type, amount, idempotency_key, expires_at from public.credit_ledger where user_id = ${a}`;
@@ -88,18 +54,13 @@ describe('credit ledger', () => {
     ).rejects.toMatchObject({ code: '23505' });
   });
 
-  it('counts negative entries and ignores expired ones in the balance', async () => {
-    const a = await createUser();
-    await sql`insert into public.credit_ledger (user_id, entry_type, amount, idempotency_key) values (${a}, 'charge', -30, 'test-charge')`;
-    await sql`insert into public.credit_ledger (user_id, entry_type, amount, idempotency_key, expires_at) values (${a}, 'grant', 50, 'test-expired', now() - interval '1 day')`;
-    const balance = await asRole('authenticated', a, (tx) => tx`select public.credit_balance() as balance`);
-    expect(balance[0].balance).toBe(70);
-  });
-
-  it('rejects a non-positive grant', async () => {
+  it('rejects a non-positive grant and a grant that is already expired', async () => {
     const a = await createUser();
     await expect(
       sql`insert into public.credit_ledger (user_id, entry_type, amount, idempotency_key) values (${a}, 'grant', -5, 'bad-grant')`
+    ).rejects.toMatchObject({ code: '23514' });
+    await expect(
+      sql`insert into public.credit_ledger (user_id, entry_type, amount, idempotency_key, expires_at) values (${a}, 'grant', 5, 'dead-grant', now() - interval '1 day')`
     ).rejects.toMatchObject({ code: '23514' });
   });
 
