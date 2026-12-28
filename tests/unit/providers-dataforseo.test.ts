@@ -183,10 +183,27 @@ describe('DataForSeoProvider.search', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('passes on the provider reason for a rejected account (unverified, for example)', async () => {
+    const body = { status_code: 40104, status_message: 'Please verify your account before using the API.' };
+    const { provider } = setup([json(body, { status: 403 })]);
+    await expect(provider.search(input)).rejects.toMatchObject({
+      kind: 'auth',
+      message: 'Provider rejected the credentials: Please verify your account before using the API.',
+    });
+  });
+
   it('retries a network failure', async () => {
     const { provider, fetchMock } = setup([new TypeError('fetch failed'), json(fixture)]);
     await expect(provider.search(input)).resolves.toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('names the low-level cause of a network failure, without leaking its message', async () => {
+    const reset = Object.assign(new TypeError(`fetch failed for Basic ${btoa(`${LOGIN}:${PASSWORD}`)}`), { cause: { code: 'ECONNRESET' } });
+    const { provider } = setup([reset, reset, reset]);
+    const error = await provider.search(input).catch((e) => e);
+    expect(error).toMatchObject({ kind: 'upstream', message: 'Could not reach the provider (ECONNRESET)' });
+    expect(JSON.stringify(error)).not.toContain(PASSWORD);
   });
 
   it('reports a non-JSON body as invalid_response', async () => {

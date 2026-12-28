@@ -154,6 +154,16 @@ export function parseMapsResponse(body: unknown): ProviderSearchResult {
   };
 }
 
+/** Best-effort read of the provider's status_message from an error response. Never throws. */
+async function readStatusMessage(response: Response): Promise<string | null> {
+  try {
+    const body = (await response.json()) as { status_message?: unknown };
+    return typeof body.status_message === 'string' ? body.status_message.replace(/\s+/g, ' ').trim().slice(0, 150) : null;
+  } catch {
+    return null;
+  }
+}
+
 export class DataForSeoProvider implements Provider {
   readonly name = 'dataforseo';
   private readonly authHeader: string;
@@ -171,7 +181,9 @@ export class DataForSeoProvider implements Provider {
     this.languageCode = options.languageCode ?? 'en';
     this.timeoutMs = options.timeoutMs ?? 90_000;
     this.maxAttempts = Math.max(1, options.maxAttempts ?? 3);
-    this.fetchImpl = options.fetch ?? fetch;
+    // Wrap the global fetch: calling it as `this.fetchImpl(...)` would pass our object as `this`,
+    // which Cloudflare Workers rejects with "Illegal invocation".
+    this.fetchImpl = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
     this.sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   }
 
@@ -208,10 +220,17 @@ export class DataForSeoProvider implements Provider {
     } catch (err) {
       const name = (err as Error)?.name;
       if (name === 'TimeoutError' || name === 'AbortError') throw new ProviderError('timeout', 'Provider did not answer in time');
-      throw new ProviderError('upstream', 'Could not reach the provider');
+      // Safe diagnostic only: a short error code such as ECONNRESET, never the message (it may echo URLs or headers).
+      const rawCode = (err as { cause?: { code?: unknown } })?.cause?.code ?? name;
+      const code = typeof rawCode === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(rawCode) ? rawCode : 'unknown';
+      throw new ProviderError('upstream', `Could not reach the provider (${code})`);
     }
 
-    if (response.status === 401 || response.status === 403) throw new ProviderError('auth', 'Provider rejected the credentials', response.status);
+    if (response.status === 401 || response.status === 403) {
+      // The provider explains itself (for example "verify your account"). Its status_message holds no secrets.
+      const reason = await readStatusMessage(response);
+      throw new ProviderError('auth', `Provider rejected the credentials${reason ? `: ${reason}` : ''}`, response.status);
+    }
     if (response.status === 402) throw new ProviderError('quota', 'Provider account has insufficient funds', response.status);
     if (response.status === 429) {
       const retryAfter = Number(response.headers.get('retry-after'));
