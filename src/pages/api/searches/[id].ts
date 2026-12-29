@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { json } from '@/lib/http';
-import { SEARCH_COLUMNS } from '@/lib/jobs/types';
+import { SEARCH_SELECT } from '@/lib/jobs/types';
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
   const id = z.uuid().safeParse(params.id);
   if (!id.success) return json({ error: 'not_found' }, 404);
 
-  const { data, error } = await locals.supabase.from('searches').select(SEARCH_COLUMNS).eq('id', id.data).maybeSingle();
+  const { data, error } = await locals.supabase.from('searches').select(SEARCH_SELECT).eq('id', id.data).maybeSingle();
   if (error) return json({ error: 'lookup_failed' }, 500);
   if (!data) return json({ error: 'not_found' }, 404);
   return json({ search: data });

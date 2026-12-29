@@ -11,6 +11,7 @@ Paid SaaS for local business leads. Enter a niche and a city, get businesses wit
 - Task 5: US and Canada locations, category list, lookup APIs and the search pickers. Done.
 - Task 6 (part 1): provider interface, fake provider, DataForSEO adapter (not yet verified on a live account), daily spend cap. Done.
 - Task 7: search jobs: start, queue, provider, store, charge and refund, status API. Done (runs inline until a real Cloudflare Queue is bound).
+- Task 11 (early slice): the Search page works end to end: form, progress, results table, history. Emails, owner and phone type columns arrive with Tasks 8 to 10.
 - Next: Task 8 (safe crawler). Still open from Task 6: run `npm run test:live` once with real DataForSEO credentials, and get the provider's resale terms in writing.
 
 ## Run it locally

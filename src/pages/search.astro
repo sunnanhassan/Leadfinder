@@ -1,34 +1,10 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import EmptyState from '../components/EmptyState.astro';
-import LookupCombobox from '../components/islands/LookupCombobox';
+import SearchApp from '../components/islands/SearchApp';
 ---
 
 <AppLayout title="Search">
   <PageHeader title="Search" description="Find businesses in any niche and city. Every lead comes enriched." />
-
-  <form class="card mb-8 flex flex-col gap-4 md:flex-row md:items-end" data-testid="search-form">
-    <LookupCombobox
-      client:load
-      kind="category"
-      label="Niche"
-      name="keyword"
-      hiddenName="exact_category_key"
-      placeholder="Plumber, dentist, roofer"
-      testId="niche"
-    />
-    <LookupCombobox
-      client:load
-      kind="location"
-      label="Location"
-      hiddenName="location_id"
-      placeholder="City, state or province"
-      testId="location"
-    />
-    <button type="submit" class="btn-primary" disabled aria-disabled="true" data-testid="search-submit">Search</button>
-  </form>
-  <p class="mb-8 text-sm text-muted">Pick a niche and a location. Running a search arrives in a later release.</p>
-
-  <EmptyState title="No searches yet" hint="Search a niche and a city. Results and history will appear here." />
+  <SearchApp client:load />
 </AppLayout>

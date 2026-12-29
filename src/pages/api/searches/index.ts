@@ -4,7 +4,7 @@ import { InsufficientCreditsError } from '@/lib/credits/ledger';
 import { json } from '@/lib/http';
 import { getJobRuntime } from '@/lib/jobs/runtime';
 import { startSearch } from '@/lib/jobs/start-search';
-import { InvalidSearchError, SEARCH_COLUMNS, TooManyActiveSearchesError, searchRequestSchema } from '@/lib/jobs/types';
+import { InvalidSearchError, SEARCH_SELECT, TooManyActiveSearchesError, searchRequestSchema } from '@/lib/jobs/types';
 import { queryToObject } from '@/lib/lookup/schemas';
 
 export const prerender = false;
@@ -56,7 +56,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
   const parsed = listQuery.safeParse(queryToObject(url.searchParams));
   if (!parsed.success) return json({ error: 'invalid_query' }, 400);
 
-  let query = locals.supabase.from('searches').select(SEARCH_COLUMNS).order('created_at', { ascending: false }).limit(parsed.data.limit);
+  let query = locals.supabase.from('searches').select(SEARCH_SELECT).order('created_at', { ascending: false }).limit(parsed.data.limit);
   if (parsed.data.status) query = query.eq('status', parsed.data.status);
   const { data, error } = await query;
   if (error) return json({ error: 'lookup_failed' }, 500);

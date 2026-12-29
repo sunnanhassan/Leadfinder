@@ -7,6 +7,13 @@ interface Option {
   label: string;
 }
 
+export interface LookupState {
+  /** What is typed in the box. */
+  text: string;
+  /** The chosen option's value (location id or category key), or '' when nothing is chosen. */
+  value: string;
+}
+
 interface Props {
   kind: Kind;
   label: string;
@@ -16,6 +23,8 @@ interface Props {
   hiddenName: string;
   placeholder?: string;
   testId: string;
+  /** Called whenever the text or the chosen option changes. */
+  onChange?: (state: LookupState) => void;
 }
 
 // Options come from our own API. Serializable props only (Astro islands), so mapping lives here.
@@ -42,7 +51,7 @@ const MIN_CHARS = 2;
 const DEBOUNCE_MS = 200;
 
 /** Accessible autocomplete (ARIA combobox) for locations and categories. */
-export default function LookupCombobox({ kind, label, name, hiddenName, placeholder, testId }: Props) {
+export default function LookupCombobox({ kind, label, name, hiddenName, placeholder, testId, onChange }: Props) {
   const source = SOURCES[kind];
   const uid = useId();
   const listId = `${uid}-list`;
@@ -54,6 +63,8 @@ export default function LookupCombobox({ kind, label, name, hiddenName, placehol
   const [status, setStatus] = useState('');
   const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  // A slow answer must not reopen the list after the user has moved on to another field.
+  const focusedRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -85,7 +96,7 @@ export default function LookupCombobox({ kind, label, name, hiddenName, placehol
         const next = source.toOptions(await response.json());
         setOptions(next);
         setActive(next.length ? 0 : -1);
-        setOpen(true);
+        setOpen(focusedRef.current);
         setStatus(next.length === 1 ? '1 suggestion' : `${next.length} suggestions`);
       } catch (err) {
         if ((err as Error).name === 'AbortError') return;
@@ -99,6 +110,7 @@ export default function LookupCombobox({ kind, label, name, hiddenName, placehol
   function choose(option: Option) {
     setQuery(option.label);
     setSelected(option.value);
+    onChange?.({ text: option.label, value: option.value });
     setOpen(false);
     setOptions([]);
     setActive(-1);
@@ -145,11 +157,18 @@ export default function LookupCombobox({ kind, label, name, hiddenName, placehol
         onChange={(event) => {
           setQuery(event.target.value);
           setSelected('');
+          onChange?.({ text: event.target.value, value: '' });
           search(event.target.value);
         }}
         onKeyDown={onKeyDown}
-        onBlur={() => setOpen(false)}
-        onFocus={() => options.length > 0 && setOpen(true)}
+        onBlur={() => {
+          focusedRef.current = false;
+          setOpen(false);
+        }}
+        onFocus={() => {
+          focusedRef.current = true;
+          if (options.length > 0) setOpen(true);
+        }}
       />
       <input type="hidden" name={hiddenName} value={selected} data-testid={`${testId}-value`} />
       <ul

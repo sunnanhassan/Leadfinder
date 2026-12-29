@@ -30,6 +30,9 @@ export type SearchStatus = 'queued' | 'searching' | 'enriching' | 'completed' | 
 export const SEARCH_COLUMNS =
   'id, keyword, exact_category_key, location_id, depth, status, credits_reserved, credits_charged, results_count, error_code, error_message, created_at, started_at, completed_at';
 
+/** The same columns plus the place name, for list and detail responses. */
+export const SEARCH_SELECT = `${SEARCH_COLUMNS}, location:locations(name, region_code)`;
+
 export interface SearchSummary {
   id: string;
   keyword: string;

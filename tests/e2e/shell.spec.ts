@@ -24,7 +24,8 @@ for (const [route, title] of routes) {
   test(`${route} renders the shell with an empty state`, async ({ page }) => {
     await page.goto(route);
     await expect(page.getByTestId('page-title')).toHaveText(title);
-    await expect(page.getByTestId('empty-state')).toBeVisible();
+    // The search page shows the working form; the other pages still show an empty state.
+    await expect(page.getByTestId(route === '/search' ? 'search-form' : 'empty-state')).toBeVisible();
     await expect(page.getByTestId('brand')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
