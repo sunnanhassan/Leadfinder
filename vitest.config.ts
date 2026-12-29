@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     testTimeout: 20000,
+    setupFiles: ['tests/setup/no-network.ts'],
     include: ['tests/unit/**/*.test.ts'],
     exclude: ['**/node_modules/**', '**/dist/**', 'tests/e2e/**', 'tests/db-local/**'],
   },

@@ -1,0 +1,5 @@
+User-agent: SomeOtherBot
+Disallow: /
+
+User-agent: *
+Disallow: /secret/

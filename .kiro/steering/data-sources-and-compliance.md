@@ -16,7 +16,8 @@ inclusion: always
 
 ## Crawler rules
 - Identify with a clear User-Agent and a contact URL.
-- Obey `robots.txt`. Max 5 pages per site. Size and time caps. Per-host rate limit.
+- Obey `robots.txt`. Max 5 pages per site, 512 KiB per page, 1 MiB total, 8 s timeout, 1 s delay per host.
+- Domain cache (`domain_crawls`): 30-day TTL for `ok`, 3-day TTL otherwise. Run `npm run crawl -- <domain>` to test.
 - Block private, loopback and link-local addresses, including after redirects.
 
 ## Data we show

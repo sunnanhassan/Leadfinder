@@ -56,6 +56,12 @@ The endpoints already exist: `/api/auth/google` and `/auth/callback`.
 - `.kiro/hooks/`: think-before-coding, ponytail, surgical-changes-guard, caveman-graphify, credit-ledger-guard, crawler-safety-guard.
 - `supabase/migrations/` and `supabase/rollbacks/`: schema and its rollbacks.
 
+## Crawler and domain cache
+
+- Limits: 5 pages per site, 512 KiB per page, 1 MiB total, 8 s timeout, 1 s delay per host. Obeys `robots.txt`. All fetches go through `src/lib/security/public-fetch.ts`.
+- Cache: one row per domain in `domain_crawls`. TTL is 30 days for `ok`, 3 days for any other status. A lease prevents duplicate crawls.
+- Try it against local Supabase: `npm run crawl -- example.com` (needs `PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`). First run prints `hit: false`, second `hit: true`.
+
 ## Data attribution
 
 Location data comes from [GeoNames](https://www.geonames.org), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Regenerate the seed with 

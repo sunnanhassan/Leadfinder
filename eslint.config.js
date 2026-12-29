@@ -75,8 +75,21 @@ export default defineConfig([
   },
   {
     // The only modules allowed to use the service-role client.
-    files: ['src/lib/providers/budget-port.ts', 'src/lib/jobs/runtime.ts'],
+    files: ['src/lib/providers/budget-port.ts', 'src/lib/jobs/runtime.ts', 'src/lib/crawler/runtime.ts'],
     rules: { 'no-restricted-imports': 'off' },
+  },
+  {
+    // Crawled hosts are fetched only through src/lib/security/public-fetch.ts (SSRF guard).
+    files: ['src/lib/crawler/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'fetch',
+          message: 'Use the SSRF-guarded fetch from src/lib/security/public-fetch.ts.',
+        },
+      ],
+    },
   },
   {
     files: ['**/*.{jsx,tsx}'],
