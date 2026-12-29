@@ -14,6 +14,7 @@ export const AUTH_MESSAGES = {
   invalid_input: 'Enter a valid email and a password of 8 to 72 characters.',
   signup_failed: 'We could not create that account. Try a different email or sign in.',
   oauth_failed: 'Google sign-in failed. Try again or use email and password.',
+  oauth_unavailable: 'Google sign-in is not available yet. Use your email and password.',
   server_error: 'Something went wrong on our side. Try again in a moment.',
   check_email: 'Check your email to confirm your account, then sign in.',
 } as const;

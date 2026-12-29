@@ -39,7 +39,14 @@ Ports are non-default (544xx) so this stack can run next to another local Supaba
 
 ## Google sign-in
 
-The button is wired (`/api/auth/google`, `/auth/callback`). To enable it locally, create a Google OAuth client, set its redirect URI to `http://127.0.0.1:54421/auth/v1/callback`, and enable the `google` provider in `supabase/config.jsonc` with the client id and secret read from environment variables (never commit them).
+The button is hidden by default, because Supabase has no Google provider until you set one up. To turn it on locally:
+
+1. In Google Cloud Console create an OAuth client (type: Web application). Add the redirect URI `http://127.0.0.1:54421/auth/v1/callback`.
+2. In `supabase/config.jsonc`, under `auth.external`, add a `google` block with `enabled: true` and read the client id and secret from environment variables (`"client_id": "env(GOOGLE_CLIENT_ID)"`, `"secret": "env(GOOGLE_CLIENT_SECRET)"`). Never commit the values.
+3. Export those two variables in the shell that runs `npm run db:start`, then restart the stack (`npm run db:stop`, `npm run db:start`).
+4. Set `PUBLIC_GOOGLE_AUTH_ENABLED=true` (in `.env.local`) and restart the dev server.
+
+The endpoints already exist: `/api/auth/google` and `/auth/callback`.
 
 ## Where things are
 

@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
+import { isGoogleAuthEnabled } from '@/lib/auth/config';
 import { safeNextPath } from '@/lib/auth/redirect';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, cookies, redirect, url }) => {
+  if (!isGoogleAuthEnabled()) return redirect('/login?error=oauth_unavailable', 303);
   const form = await request.formData();
   const next = safeNextPath(form.get('next'));
   try {

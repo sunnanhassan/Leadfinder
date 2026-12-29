@@ -1,12 +1,14 @@
 ---
 import { AUTH_MESSAGES, isAuthMessageCode } from '../lib/auth/schemas';
 import { safeNextPath } from '../lib/auth/redirect';
+import { isGoogleAuthEnabled } from '../lib/auth/config';
 
 interface Props {
   mode: 'sign-in' | 'sign-up';
 }
 const { mode } = Astro.props;
 const isSignIn = mode === 'sign-in';
+const googleEnabled = isGoogleAuthEnabled();
 
 const errorParam = Astro.url.searchParams.get('error');
 const noticeParam = Astro.url.searchParams.get('notice');
@@ -24,12 +26,17 @@ const nextQuery = next === '/dashboard' ? '' : `?next=${encodeURIComponent(next)
   {error && <p class="border border-(--lf-accent) p-3 text-sm" role="alert" data-testid="auth-error">{error}</p>}
   {notice && <p class="border border-(--lf-hairline) p-3 text-sm" role="status" data-testid="auth-notice">{notice}</p>}
 
-  <form method="post" action="/api/auth/google" class="flex">
-    <input type="hidden" name="next" value={next} />
-    <button type="submit" class="btn-filled is-lg w-full" data-testid="google-button">Continue with Google</button>
-  </form>
-
-  <p class="label-xs text-center text-muted">or</p>
+  {
+    googleEnabled && (
+      <>
+        <form method="post" action="/api/auth/google" class="flex">
+          <input type="hidden" name="next" value={next} />
+          <button type="submit" class="btn-filled is-lg w-full" data-testid="google-button">Continue with Google</button>
+        </form>
+        <p class="label-xs text-center text-muted">or</p>
+      </>
+    )
+  }
 
   <form method="post" action={isSignIn ? '/api/auth/sign-in' : '/api/auth/sign-up'} class="flex flex-col gap-4">
     <input type="hidden" name="next" value={next} />

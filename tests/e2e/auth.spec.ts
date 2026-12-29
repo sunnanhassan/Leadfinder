@@ -33,6 +33,24 @@ test('wrong password shows a generic error', async ({ page }) => {
   await expect(page.getByTestId('auth-error')).toHaveText('Invalid email or password.');
 });
 
+test('Google sign-in is hidden until it is configured, and the endpoint says so politely', async ({ page, request }) => {
+  await page.goto('/login');
+  await expect(page.getByTestId('google-button')).toHaveCount(0);
+  await page.goto('/signup');
+  await expect(page.getByTestId('google-button')).toHaveCount(0);
+
+  const response = await request.post('/api/auth/google', {
+    form: { next: '/dashboard' },
+    headers: { origin: 'http://localhost:4321' },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(303);
+  expect(response.headers().location).toBe('/login?error=oauth_unavailable');
+
+  await page.goto('/login?error=oauth_unavailable');
+  await expect(page.getByTestId('auth-error')).toHaveText('Google sign-in is not available yet. Use your email and password.');
+});
+
 test('an unknown error code in the URL is never rendered', async ({ page }) => {
   await page.goto('/login?error=%3Cimg%20src%3Dx%3E');
   await expect(page.getByTestId('auth-error')).toHaveCount(0);
